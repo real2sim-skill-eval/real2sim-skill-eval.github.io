@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-to-Sim Rooms as Practice Grounds for Code-as-Policy Robots</title>
+  <meta name="description" content="A coding agent with a small harness turned ScanNet++ into sim-ready Isaac Sim rooms. We are testing robots and tasks in them. Next: which tasks should a code-as-policy robot practice so its skills generalize?">
+  <meta property="og:title" content="Real-to-Sim Rooms as Practice Grounds for Code-as-Policy Robots">
+  <meta property="og:description" content="ScanNet++ turned into sim-ready Isaac Sim rooms by a coding agent. Next: which tasks to scale so code-as-policy robots acquire skills that generalize.">
+  <meta property="og:image" content="assets/videos/room2_iphone_poster.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 23V12l8-4 8 4v11h-5v-6h-6v6z' fill='%23f5b800'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Research plan for collaborators · Dec 2026</p>
+    <h1 class="title">Real-to-Sim Rooms as Practice Grounds for Code-as-Policy Robots</h1>
+    <p class="subtitle">
+      With a coding agent and a small harness, we turned <b>ScanNet++</b> into <b>sim-ready Isaac Sim rooms</b>, with no human edits.
+      We are now testing robots and tasks in them. The open question we want to work on together:
+      <b>which tasks should a robot practice there, so that the skills it acquires generalize?</b>
+    </p>
+    <nav class="buttons">
+      <a class="btn" href="#sim"><span class="n">1</span>ScanNet++ → Isaac Sim</a>
+      <a class="btn" href="#robots"><span class="n">2</span>Robots &amp; tasks</a>
+      <a class="btn" href="#next"><span class="n">3</span>Next step</a>
+    </nav>
+  </div>
+
+  <figure class="teaser">
+    <div class="labels"><span>Real iPhone video</span><span>Original ScanNet++ scan</span><span class="ours">Our sim scene</span></div>
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/room2_iphone_poster.jpg">
+      <source src="assets/videos/room2_iphone.mp4" type="video/mp4">
+    </video>
+    <figcaption>A shared office from ScanNet++, along the original iPhone path. The scan and our scene are rendered from the same camera poses.</figcaption>
+  </figure>
+</header>
+
+<main>
+
+<!-- ======================= IDEA ======================= -->
+<section>
+  <div class="wrap">
+    <p class="lead">
+      Widely used 3D datasets hold thousands of real rooms, but a robot cannot use a scan: it is one fused shell, with holes,
+      doors that never open and cups that never move. <strong>A frontier coding agent inside a small harness can now rebuild such a room as a simulation scene, automatically.</strong>
+      The same recipe applies to any dataset or capture, so real rooms stop being scarce for robot learning.
+    </p>
+
+    <div class="pipeline">
+      <div class="pipe">
+        <span class="tag">Input</span>
+        <h3>Any real capture</h3>
+        <p>A ScanNet++ room: laser scan, posed photos and iPhone video, instance labels. Other 3D datasets or a phone capture work the same way.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="pipe hl">
+        <span class="tag">Coding agent + our harness</span>
+        <h3>The agent rebuilds the room like a 3D artist</h3>
+        <ul>
+          <li>Six stages: plan, room, objects, joints, photo-baked appearance, physics check</li>
+          <li><b>Hidden verification:</b> held-out photos and joint labels score its work; it never sees them</li>
+          <li><b>Stage gates:</b> each stage ends on measured criteria, not the agent's own judgment</li>
+          <li>No asset library, no per-scene tuning, no human edits</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="pipe">
+        <span class="tag">Output</span>
+        <h3>A sim-ready room</h3>
+        <p>USD scene for Isaac Sim (also MuJoCo): separate, closed objects; doors, drawers and lids on real joints; a mass and material for every object.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>906</b><span>ScanNet++ rooms, all being rebuilt</span></div>
+      <div class="stat"><b>1,527</b><span>separate objects, 642 movable</span></div>
+      <div class="stat"><b>202</b><span>doors, drawers, lids &amp; windows that open</span></div>
+      <div class="stat"><b>92%</b><span>of joints move through their full range in PhysX</span></div>
+      <div class="stat"><b>99.5%</b><span>of 642 movable objects stay at rest under gravity</span></div>
+      <div class="stat"><b>0</b><span>human edits</span></div>
+    </div>
+    <p class="note">Object, joint and physics numbers: the six finished rooms.</p>
+  </div>
+</section>
+
+<!-- ======================= STEP 1 ======================= -->
+<section id="sim" class="band soft">
+  <div class="wrap">
+    <p class="kicker">Step 1 · Done</p>
+    <h2 class="section-title">ScanNet++ is now usable simulation in Isaac Sim</h2>
+    <p class="section-sub">Six rooms are finished (a living room with kitchen, a robotics lab, offices, a meeting room, a lounge); the rest of ScanNet++ is in progress.
+      Each object is clean and separate, and every part that moves in the real room moves in sim.</p>
+
+    <figure class="vid">
+      <div class="labels six dark"><span>Scan</span><span class="ours">Ours</span><span>Real photo</span><span>Scan</span><span class="ours">Ours</span><span>Real photo</span></div>
+      <img src="assets/img/recon_rooms.jpg" alt="Scan mesh, our scene and the real photo from the same camera pose, four close-ups" loading="lazy">
+      <figcaption>Same camera pose: the original scan, our scene, and the real photo. Ours replaces a fused shell with holes by separate, textured objects.</figcaption>
+    </figure>
+
+      <figure class="vid">
+        <div class="labels two dark"><span>Original scan</span><span class="ours">Ours</span></div>
+        <video class="lazy" muted loop playsinline preload="none" poster="assets/videos/room3_novel_poster.jpg">
+          <source src="assets/videos/room3_novel.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Whole rooms, not tabletops.</b> A camera path no photo was taken from: the scan has holes and fused furniture, ours is a complete room of separate objects that a robot can walk through and use.</figcaption>
+      </figure>
+
+    <h3 class="subhead">All six finished rooms, every joint driven by PhysX</h3>
+    <div class="gallery">
+      <figure class="vid"><video class="lazy" muted loop playsinline preload="none" poster="assets/videos/room3_isaac_poster.jpg"><source src="assets/videos/room3_isaac.mp4" type="video/mp4"></video><figcaption><b>Living room + kitchen</b> · 46 joints</figcaption></figure>
+      <figure class="vid"><video class="lazy" muted loop playsinline preload="none" poster="assets/videos/room1_isaac_poster.jpg"><source src="assets/videos/room1_isaac.mp4" type="video/mp4"></video><figcaption><b>Robotics lab</b> · 91 joints</figcaption></figure>
+      <figure class="vid"><video class="lazy" muted loop playsinline preload="none" poster="assets/videos/room2_isaac_poster.jpg"><source src="assets/videos/room2_isaac.mp4" type="video/mp4"></video><figcaption><b>Shared office</b> · 30 joints</figcaption></figure>
+      <figure class="vid"><video class="lazy" muted loop playsinline preload="none" poster="assets/videos/room4_isaac_poster.jpg"><source src="assets/videos/room4_isaac.mp4" type="video/mp4"></video><figcaption><b>Office</b> · 13 joints</figcaption></figure>
+      <figure class="vid"><video class="lazy" muted loop playsinline preload="none" poster="assets/videos/room5_isaac_poster.jpg"><source src="assets/videos/room5_isaac.mp4" type="video/mp4"></video><figcaption><b>Meeting room</b> · 16 joints</figcaption></figure>
+      <figure class="vid"><video class="lazy" muted loop playsinline preload="none" poster="assets/videos/room6_isaac_poster.jpg"><source src="assets/videos/room6_isaac.mp4" type="video/mp4"></video><figcaption><b>Lounge</b> · 6 joints</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STEP 2 ======================= -->
+<section id="robots">
+  <div class="wrap">
+    <p class="kicker">Step 2 · In progress</p>
+    <h2 class="section-title">Testing embodiments and tasks that use the whole room</h2>
+    <p class="section-sub">A real room offers what tabletop benchmarks do not: real clutter, real distances, cabinets and fridges with things inside.
+      We are bringing several robots into the rebuilt rooms and running tasks that need all of it.</p>
+
+    <div class="embodiments">
+      <div class="emb">
+        <span class="status go">Running</span>
+        <h3>Unitree G1 humanoid</h3>
+        <p>Learned walking controller; a coding agent that sees only the robot's cameras plans and acts. Long, multi-room tasks.</p>
+      </div>
+      <div class="emb">
+        <span class="status go">Running</span>
+        <h3>Franka arm</h3>
+        <p>Driven by a coding agent or by π<sub>0.5</sub>. Drawers, doors and pick-up on real clutter.</p>
+      </div>
+      <div class="emb">
+        <span class="status">In testing</span>
+        <h3>Bimanual YAM arms</h3>
+        <p>Driven by MolmoAct2. Real robots arrive in our lab in January 2027 for paired real trials.</p>
+      </div>
+    </div>
+
+    <figure class="vid">
+      <video class="lazy" muted loop playsinline preload="none" poster="assets/videos/g1_long_poster.jpg">
+        <source src="assets/videos/g1_long.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        <b>A long task from one prompt (G1, robotics lab).</b> Open a cabinet door, walk to the far end of the room, open a drawer, walk back. All four parts done, no fall (Isaac Sim, PhysX, RTX).
+        <details><summary>The prompt</summary>
+        <p class="prompt">“Tall light-coloured storage cabinets stand in a row along the wall on your left. Open one door of the first cabinet of that row by at least 30 degrees. Then walk along the aisle between the cabinet row and the desks to the far end of the room, to the white drawer cabinet that has a printer standing on top of it. Open one drawer of that cabinet by at least 15 cm. Then walk back to where you started and stop there.”</p>
+        </details>
+      </figcaption>
+    </figure>
+
+    <div class="grid2">
+      <figure class="vid">
+        <video class="lazy" muted loop playsinline preload="none" poster="assets/videos/g1_kitchen_poster.jpg">
+          <source src="assets/videos/g1_kitchen.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <b>Fridge and glass (G1, kitchen).</b> Open the fridge to 75°, fetch a glass from the far counter and leave it on a fridge shelf. Best of nine attempts; the hand ends still in the fridge.
+          <details><summary>The prompt</summary>
+          <p class="prompt">“(1) Open the refrigerator: the tall white fridge-freezer on the left-hand side of the kitchen, next to the black wall oven. Open its lower, larger door by at least 45 degrees. (2) Then walk to the far end of the kitchen and pick up the drinking glass that stands on the counter between the coffee machine and the kettle. (3) Carry the glass to the refrigerator and put it inside the open fridge, then let go of it and pull your hand out; it must stay inside.”</p>
+          </details>
+        </figcaption>
+      </figure>
+      <figure class="vid">
+        <video class="lazy" muted loop playsinline preload="none" poster="assets/videos/franka_agent_poster.jpg">
+          <source src="assets/videos/franka_agent.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Franka, driven by a coding agent (4× speed).</b> Open a drawer, pick up a mouse, open a cabinet door. Left: our scene. Right: the raw scan with human joint annotations, where there is no handle to hold and nothing behind the door.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="subhead">Why the real-to-sim copy matters: same robot, same agent, on the raw scan</h3>
+    <div class="grid2">
+      <figure class="vid">
+        <div class="labels two dark"><span class="ours">Ours</span><span>Original scan</span></div>
+        <video class="lazy" muted loop playsinline preload="none" poster="assets/videos/g1_route_poster.jpg">
+          <source src="assets/videos/g1_route.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Same route, same controller.</b> On the scan the G1 steps into a hole in the floor and falls through.</figcaption>
+      </figure>
+      <figure class="vid">
+        <div class="labels two dark"><span class="ours">Ours</span><span>Scan + human joint annotations</span></div>
+        <video class="lazy" muted loop playsinline preload="none" poster="assets/videos/g1_door_poster.jpg">
+          <source src="assets/videos/g1_door.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Open the cabinet door (3× speed).</b> Ours opens to 48°; the annotated scan opens 0°.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NEXT ======================= -->
+<section id="next" class="band dark">
+  <div class="wrap">
+    <p class="kicker">Step 3 · Next, and where we want your input</p>
+    <h2 class="section-title">Rooms are no longer the bottleneck. Tasks are.</h2>
+    <p class="section-sub">Code-as-policy agents now keep what they learn: while practicing, they distill working code into a skill library that later lifts tasks they have never seen
+      (ASPIRE: 31% vs 4% zero-shot on held-out long-horizon tasks). So what the agent practices decides what it can do later.
+      Yet practice tasks are still taken from a benchmark, fixed to one task per scene, or picked by a heuristic in synthetic scenes. No one has studied how they should scale.</p>
+
+    <div class="objective"><b>Goal.</b> Find a recipe for scaling tasks in real-to-sim scenes that maximizes how well a code-as-policy robot's acquired skills generalize to new tasks, new environments and the real world.</div>
+
+    <div class="questions">
+      <div class="q">
+        <div class="qn">Q1</div>
+        <h3>Which tasks should we scale?</h3>
+        <p>One rebuilt room supports tabletop manipulation, drawer and door opening, navigation, mobile manipulation and long compositions of these.
+          Which families, how many tasks, how many rooms, how varied and how hard should the practice set be?</p>
+      </div>
+      <div class="q">
+        <div class="qn">Q2</div>
+        <h3>How should tasks be defined, so the skills generalize?</h3>
+        <p>A coding agent can write tasks straight from the rebuilt room (start state, instruction, success check).
+          What harness and criteria should it get, so that a code-as-policy robot practicing them acquires skills that transfer to new tasks, new rooms and the real robot?</p>
+      </div>
+    </div>
+    <p class="closing">We test the frozen skills on held-out benchmarks such as Embodied First Exam and, from January 2027, on real robots in our lab. We would love your view on both questions.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Scenes are rebuilt from <a href="https://kaldir.vc.in.tum.de/scannetpp/">ScanNet++</a> (Yeshwanth et al., ICCV 2023) captures.
+      Robot videos: NVIDIA Isaac Sim / Isaac Lab. The Unitree G1 model and walking policy come from <a href="https://github.com/unitreerobotics/unitree_rl_gym">unitree_rl_gym</a> (BSD-3-Clause).
+      More rooms and live browser demos: <a href="https://scannet-sim.github.io">scannet-sim.github.io</a>.</p>
+    <p class="muted">Work in progress, shared with collaborators. © 2026 the authors.</p>
+  </div>
+</footer>
+
+<script>
+  // Play videos only while on screen; load them on first view.
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) {
+      const v = e.target;
+      if (e.isIntersecting) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
+      else v.pause();
+    }
+  }, { rootMargin: "150px" });
+  document.querySelectorAll("video.lazy").forEach((v) => io.observe(v));
+</script>
+</body>
+</html>
